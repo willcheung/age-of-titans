@@ -1,0 +1,35 @@
+{
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.91.0",
+    "playwright": "^1.64.0",
+    "three": "^0.180.0"
+  },
+  "name": "age-of-titans",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "build:web": "node build-web.cjs",
+    "test:web": "npm run build:web && node web-check.cjs",
+    "build:compare": "node build.cjs && node before/rebuild.cjs",
+    "prestart": "node build.cjs",
+    "start": "node serve.cjs",
+    "before": "node serve.cjs before",
+    "solo": "node serve.cjs solo",
+    "compare": "node compare.cjs",
+    "teaser": "node teaser/capture.cjs && node teaser/capture.cjs --phone && python3 teaser/score.py && python3 teaser/score.py --phone && node teaser/finish.cjs && node teaser/finish.cjs --phone && node teaser/compact.cjs && npm run test:teaser",
+    "teaser:swarm": "node teaser/capture.cjs --swarm && python3 teaser/score.py --swarm && node teaser/finish.cjs --swarm && python3 teaser/verify.py --swarm",
+    "test:teaser": "python3 teaser/verify.py && node teaser/watch-check.cjs",
+    "test:compare": "node editions-check.cjs && node compare-check.cjs && node compare-scenarios.cjs",
+    "portraits": "node turntable.cjs --portraits",
+    "test:swarm": "node swarm-test.mjs && node swarm-rig-check.cjs && node swarm-check.cjs",
+    "test": "node swarm-test.mjs && node test.mjs && node campaign-test.mjs && node expedition-test.mjs && node drill-test.mjs && node economy-test.mjs && node orders-test.mjs && node hardening-test.mjs && node rampart-test.mjs && node squad-test.mjs && node strikes-test.mjs && node weight-test.mjs && node siting-test.mjs && node hazards-test.mjs && node endurance-test.mjs",
+    "test:browser": "node check.cjs && node walk.cjs && node frontier-check.cjs && node combat-check.cjs && node villagers-check.cjs && node crews-check.cjs && node wall-check.cjs && node vein-check.cjs && node campaign-check.cjs && node rider-check.cjs && node guide-check.cjs && node rig-check.cjs && node layout-check.cjs && node drill-check.cjs && node economy-check.cjs && node sound-check.cjs && node orders-check.cjs && node camera-check.cjs && node construct-check.cjs && node squad-check.cjs && node siting-check.cjs && node lighting-check.cjs && node flight-check.cjs && node hazards-check.cjs && node fall-check.cjs && node lens-check.cjs && node swarm-rig-check.cjs && node swarm-check.cjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "sharp": "0.34.5"
+  }
+}

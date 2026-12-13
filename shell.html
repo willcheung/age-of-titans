@@ -1,0 +1,19 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Age of Titans</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2076%22%20width%3D%2256%22%3E%3Cpath%20fill%3D%22%23242e39%22%20stroke%3D%22%23d9b674%22%20stroke-width%3D%222%22%20d%3D%22M3%204H61V45Q60%2059%2032%2073Q4%2059%203%2045Z%22/%3E%3Cg%20id%3D%22wing%22%20fill%3D%22%23eae3ce%22%3E%3Cpath%20d%3D%22M7%208L36%2037V45L12%2024ZM9%2025L39%2049V55L16%2040ZM13%2041L40%2058L32%2059L18%2052Z%22/%3E%3C/g%3E%3Cuse%20href%3D%22%23wing%22%20transform%3D%22translate%2864%29%20scale%28-1%201%29%22%20style%3D%22filter:sepia%28.6%29%20brightness%28.76%29%22/%3E%3C/svg%3E"><style>/*CSS*/</style>
+<body>
+<header>
+<button id="title" class="panel" data-id="maps" title="Choose map"><svg viewBox="0 0 64 76" width="56"><path fill="#242e39" stroke="#d9b674" stroke-width="2" d="M3 4H61V45Q60 59 32 73Q4 59 3 45Z"/><g id="wing" fill="#eae3ce"><path d="M7 8L36 37V45L12 24ZM9 25L39 49V55L16 40ZM13 41L40 58L32 59L18 52Z"/></g><use href="#wing" transform="translate(64) scale(-1 1)" style="filter:sepia(.6) brightness(.76)"/></svg><span><small>CHANGE MAP ▾</small><b id="region"></b></span></button>
+<div class=panel id=resources></div><div class=panel id=clock></div></header>
+<aside class=panel>
+<div id="wave"></div><button id="foe" data-id="profile"></button><div id="enemyHP"></div>
+<div id="objective"></div><button id="tactic" data-id="tactic"></button>
+<div class=row><button data-id="launch" id="launch"></button><button data-id="battle" id="battle" title="Wide battle view"></button><button data-id="lens" id="lens" title="Close combat · J" aria-label="Close combat camera"></button></div>
+</aside>
+<div id="wall" class=panel></div><div id="status" class=panel></div>
+<div id="agenda" class="panel"></div><div id="duel" class="panel" hidden><button data-id="lens" title="Close combat · J" aria-label="Close combat camera" hidden></button><span></span><button data-id="evade">Evade [E]</button></div><div id="tools" class=panel></div><div id="zoom" class=panel></div>
+<div id="markers"></div><div id="impact"></div>
+<div id="notice"></div><div id="map" class=panel><canvas width=240 height=240></canvas><b>N</b></div>
+<div id="dock"><div id="tip" class=panel></div><div id="instructions" class=panel></div><div id="items" class=panel></div><nav class=panel></nav></div>
+<button id="coach" class=panel data-id="goal"></button><div id="queue"></div>
+<dialog class=panel></dialog>
+<script>/*JS*/</script></body></html>

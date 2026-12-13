@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Before &amp; After · Age of Titans</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        color-scheme: dark;
+        --amber: #eebf72;
+        --line: #b9a57d56;
+        --pale: #f5eedc;
+        --ink: #101b20;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        min-height: 398px;
+        background: #10181b;
+        color: var(--pale);
+        font: 500 14px/1.4 system-ui;
+        display: flex;
+        flex-direction: column;
+      }
+      a {
+        color: var(--amber);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        font: small-caps bold 25px/1.1 Georgia;
+        margin: 0;
+        letter-spacing: 1px;
+      }
+      header,
+      nav,
+      article,
+      footer,
+      .controls,
+      .ribbon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        gap: 7px;
+        padding: 14px 24px 10px;
+      }
+      header span,
+      small {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--amber);
+        font-weight: bold;
+      }
+      nav {
+        padding: 6px 12px 11px;
+        gap: 7px;
+      }
+      button,
+      select {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+        background: #243035;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0.46em 0.87em;
+        white-space: nowrap;
+      }
+      button:hover,
+      select:hover {
+        background: #344647;
+      }
+      button[aria-pressed="true"],
+      button.ready {
+        background: #edc17a;
+        color: #181f21;
+      }
+      button#fight[aria-pressed="true"] {
+        background: #abdcca;
+      }
+      article {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+        gap: 1px;
+        background: var(--line);
+        touch-action: none;
+        user-select: none;
+      }
+      section {
+        position: relative;
+        overflow: hidden;
+        min-width: 0;
+        background: #141e21;
+      }
+      iframe {
+        border: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        pointer-events: none;
+      }
+      aside {
+        position: absolute;
+        left: 12px;
+        top: 13px;
+        padding: 8px 14px;
+        background: #121c21ee;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        box-shadow: 0 4px 16px #0003;
+      }
+      aside b {
+        display: block;
+        color: #f2dfb3;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+        font-size: 13px;
+      }
+      section + section aside b {
+        color: #b3e5cf;
+      }
+      section output {
+        display: block;
+        font-size: 12px;
+      }
+      section em {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #172429ed;
+        box-shadow: 0 0 0 1px #bb966b66;
+        padding: 7px 12px;
+        border-radius: 4px;
+        font: 600 13px system-ui;
+        text-align: center;
+        max-width: 93%;
+        width: max-content;
+      }
+      section em:empty,
+      section output:empty {
+        display: none;
+      }
+      section em.cue {
+        background: #285245f0;
+        color: #ccfff1;
+      }
+      article:not(.fight) {
+        cursor: grab;
+      }
+      article.dragging {
+        cursor: grabbing;
+      }
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 6px 15px;
+      }
+      .controls {
+        gap: 6px;
+      }
+      kbd {
+        font: 600 12px system-ui;
+        color: var(--amber);
+        border: 1px solid #ddd4;
+        padding: 1px 3px;
+        border-radius: 3px;
+      }
+      button.ready kbd {
+        color: #302c1a;
+      }
+      :is(#demonstrate, #late) {
+        color: #b7dfd5;
+        border-color: #678d82;
+      }
+      :is(#demonstrate, #late)[aria-pressed="true"] {
+        background: #abdcca;
+        color: #172425;
+      }
+      aside small {
+        display: block;
+        text-transform: none;
+        font-size: 12px;
+        letter-spacing: 0;
+        color: #e7e0cc;
+        font-weight: 500;
+        margin-top: 2px;
+        max-width: min(28vw, 340px);
+      }
+      small:empty {
+        display: none;
+      }
+      footer p {
+        color: #c2b9a3;
+        margin: 0;
+        font-size: 13px;
+        text-align: center;
+      }
+      #loading {
+        background: #10191ef9;
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        font: normal 23px Georgia;
+      }
+      #loading span {
+        display: block;
+        margin-top: 12px;
+        font: 13px system-ui;
+        letter-spacing: 0.7px;
+        text-align: center;
+        color: #bdc8c5;
+      }
+      @media (max-width: 790px) {
+        body {
+          font-size: 12px;
+        }
+        header {
+          padding: 7px 12px;
+        }
+        header span {
+          font-size: 9px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        header .ribbon {
+          gap: 7px;
+        }
+        button,
+        select {
+          padding: 0.39em 0.61em;
+        }
+        aside {
+          left: 5px;
+          top: 5px;
+          padding: 4px 6px;
+        }
+        aside b {
+          font-size: 10px;
+        }
+        section em,
+        section output,
+        aside small {
+          font-size: 10px;
+        }
+        aside small {
+          max-width: 42vw;
+        }
+        nav {
+          padding-inline: 3px;
+        }
+        @media (max-aspect-ratio: 4/5) {
+          aside small {
+            max-width: 79vw;
+          }
+        }
+        @media (max-height: 490px) {
+          aside small {
+            display: none;
+          }
+        }
+        nav {
+          gap: 4px;
+          padding: 4px 6px;
+        }
+        footer {
+          gap: 6px;
+          padding: 5px;
+        }
+        footer p {
+          font-size: 11px;
+        }
+      }
+      @media (max-aspect-ratio: 4/5) {
+        article {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr 1fr;
+        }
+        header {
+          justify-content: center;
+        }
+      }
+      @media (max-height: 526px) {
+        header {
+          display: none;
+        }
+        nav {
+          padding: 3px;
+        }
+        footer p {
+          display: none;
+        }
+        footer {
+          flex-direction: row;
+        }
+        .controls {
+          gap: 4px;
+        }
+      }
+      article.wipe {
+        position: relative;
+        overflow: hidden;
+        display: block;
+        --pos: 50%;
+      }
+      article.wipe section {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+      }
+      article.wipe section + section iframe {
+        clip-path: inset(0 0 0 var(--pos));
+      }
+      article.wipe aside {
+        z-index: 2;
+        pointer-events: none;
+      }
+      article.wipe section + section aside {
+        left: auto;
+        right: 12px;
+        text-align: right;
+      }
+      article.wipe aside small {
+        max-width: min(36vw, 300px);
+      }
+      #divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--pos);
+        transform: translateX(-50%);
+        width: 42px;
+        z-index: 1;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      #divider:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(50% - 1px);
+        width: 2px;
+        background: #f6deb1;
+        box-shadow: 0 0 5px #15100b77;
+      }
+      #divider span {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        top: 76%;
+        border: 1px solid #f6deb1;
+        background: #15242b;
+        color: #f6deb1;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font: 600 19px system-ui;
+        box-shadow: 0 2px 12px #0006;
+      }
+      #divider:focus-visible {
+        outline: none;
+      }
+      #divider:focus-visible span {
+        outline: 3px solid white;
+      }
+      @media (max-width: 620px) {
+        article.wipe aside small {
+          display: none;
+        }
+        #inspect button {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span>Age of Titans</span>
+        <h1>Before &amp; After</h1>
+      </div>
+      <div class="ribbon">
+        <a href="http://127.0.0.1:4174/" target="_blank" rel="noopener">Play Before ↗</a>
+        <a href="http://127.0.0.1:4173/" target="_blank" rel="noopener">Play After ↗</a>
+        <a href="http://127.0.0.1:4175/" target="_blank" rel="noopener">Play without packs ↗</a>
+      </div>
+    </header>
+    <nav aria-label="Titan and movement">
+      <select aria-label="Choose Titan" id="form"></select>
+      <button id="stance">Stance</button><button id="walk">Walk</button
+      ><button id="attack">Attack</button>
+      <select id="spell" hidden aria-label="War Hammer construct"></select>
+      <button id="fight">Play both fights</button
+      ><button
+        id="demonstrate"
+        title="Jump to the first counter, play it in slow motion and pause on the result"
+      >
+        Watch counter
+      </button>
+      <button
+        id="late"
+        title="Give the same late dodge command to both squads. Compare the return passes."
+      >
+        Watch dodge
+      </button>
+    </nav>
+    <article id="stage">
+      <section>
+        <iframe tabindex="-1" title="Archived build" id="old"></iframe>
+        <aside><b>Before</b><small></small><output></output></aside>
+        <em></em>
+      </section>
+      <section>
+        <iframe tabindex="-1" title="Current build" id="new"></iframe>
+        <aside><b>After</b><small></small><output></output></aside>
+        <em></em>
+      </section>
+      <div
+        id="divider"
+        role="slider"
+        tabindex="0"
+        aria-label="How much of Before is visible"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        hidden
+      >
+        <span aria-hidden="true">↔</span>
+      </div>
+    </article>
+    <footer>
+      <div class="controls" id="inspect">
+        <button id="full">Full body</button><button id="closeup">Face</button
+        ><button id="spin">Rotate</button>
+        <button id="wipe" aria-pressed="false">Compare slider</button>
+      </div>
+      <div class="controls" id="drill" hidden>
+        <button id="counter">Counter <kbd>Q</kbd></button><button id="dodge">Evade <kbd>E</kbd></button>
+        <button id="rush">ODM rush <kbd>R</kbd></button><button id="replay">Retry</button>
+      </div>
+      <div class="controls">
+        <button id="play">Pause</button>
+        <button data-rate=".25">¼×</button><button data-rate="1">1×</button
+        ><button data-rate="2">2×</button>
+        <button id="step" title="Pause and step forward by 1/30 second">Step</button>
+      </div>
+      <p id="help">Drag to rotate both models. Scroll to zoom. Press Space to pause.</p>
+    </footer>
+    <div id="loading" role="status">
+      Preparing both builds<span>Loading the two 3D scenes on this device</span>
+    </div>
+    <script src="/compare.js"></script>
+  </body>
+</html>
