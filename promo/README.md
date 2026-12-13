@@ -1,10 +1,10 @@
 # North gate preview
 
-The 5.6-second [gameplay GIF](../public/age-of-titans.gif) opens with the Armored Titan striking the north gate. The player places a watchtower, villagers finish construction and the scouts fly out to meet the attack. The [still image](../public/cover.webp) is a separate sunset shot for sharing and reduced motion.
+The 7.2-second [gameplay GIF](../public/age-of-titans.gif) opens with the Armored Titan striking the north gate, then cuts to a swarm advancing toward the closed gate. The player places a watchtower, villagers finish construction and the scouts fly out to meet the attack. The [still image](../public/cover.webp) is a separate sunset shot for sharing and reduced motion.
 
 ## Edit or export
 
-The four trimmed takes are included. From this folder, open the editable timeline with `npx --yes hyperframes@0.10.36 preview`. You can also open the folder in the HyperFrames desktop app. To render with FFmpeg available, run
+The five trimmed takes are included. From this folder, open the editable timeline with `npx --yes hyperframes@0.10.36 preview`. You can also open the folder in the HyperFrames desktop app. To render with FFmpeg available, run
 
 ```sh
 npx --yes hyperframes@0.10.36 check
@@ -21,7 +21,8 @@ From the game root, install dependencies with `npm ci`. Chrome, FFmpeg and a rec
 ```sh
 export LAST_WALL_MEDIA="$(mktemp -d)"
 node teaser/capture.cjs charge order build wings
+node teaser/capture.cjs --swarm approach
 node promo/prepare.cjs
 ```
 
-To review the four takes quickly, run `node teaser/capture.cjs --proof charge order build wings`. The separate `node promo/capture.cjs --proof` command previews the Colossal Titan camera angles for the still.
+To review the city and siege takes quickly, run `node teaser/capture.cjs --proof charge order build wings`. To preview the swarm shot, run `node teaser/capture.cjs --swarm --proof approach`. The separate `node promo/capture.cjs --proof` command previews the Colossal Titan camera angles for the still.

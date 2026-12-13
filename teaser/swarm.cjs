@@ -13,9 +13,10 @@ const scenes = [
   ["verdict", 30],
   ["title", 96],
 ];
-function list() {
+function list(_phone, selected = []) {
   let first = 0;
-  return scenes.map(([name, n, kind]) => {
+  const takes = selected.includes("approach") ? [...scenes, ["approach", 48]] : scenes;
+  return takes.map(([name, n, kind]) => {
     const c = { name, n, first, kind, swarm: true, phone: false };
     if (name === "call") c.ui = "hunt";
     first += n;
@@ -31,7 +32,7 @@ function save(shot) {
   const roll = (n) => {
     for (let i = 0; i < n; i++) tick(s, 1 / 30);
   };
-  if (shot.kind != null || ["stampede", "verdict", "title"].includes(shot.name)) {
+  if (shot.kind != null || ["stampede", "approach", "verdict", "title"].includes(shot.name)) {
     toggleGate(s, 0);
     const rank = [0, 1, 5, 2, 3, 4, 6, 7, 8];
     if (shot.kind != null) {
@@ -42,7 +43,8 @@ function save(shot) {
     for (const p of s.pures) {
       const col = rank.indexOf(p.kind) - 4;
       const x = col * 3.15,
-        z = -54.2 - Math.abs(col) * 1.13 - (col === 0 && shot.kind != null ? -3 : 0);
+        z = -54.2 - Math.abs(col) * 1.13 - (col === 0 && shot.kind != null ? -3 : 0)
+          + (shot.name === "approach" ? 3 : 0);
       Object.assign(p, { x, x0: x, z, z0: z, dir: 0 });
     }
     roll(12 + (shot.name === "title" ? 30 : 0));
@@ -97,6 +99,9 @@ function lens(o) {
       move(pt(L(-2.8, 0.2), L(1.1, 4.46), z + L(14.64, 20.7)), pt(0, L(4.85, 3.84), z - 1.96));
       break;
     }
+    case "approach":
+      move(pt(L(-27, -23), L(7.6, 8.9), L(-60, -61)), pt(0, 5.4, -44));
+      break;
     case "shutter":
       move(pt(0.09, L(2.77, 2.09), L(-14.51, -17.78)), pt(0.17, 4.28, -32.3));
       break;

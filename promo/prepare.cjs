@@ -1,4 +1,4 @@
-// Prepare the four in-engine takes for the editable 8:5 homepage cut.
+// Prepare the five in-engine takes for the editable 8:5 homepage cut.
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
@@ -9,12 +9,15 @@ fs.mkdirSync(out, { recursive: true });
 // on placement keeps the selected plot visible without clipping HUD labels.
 const shots = [
   { name: "charge", start: 18, count: 42 },
+  { name: "swarm", source: "swarm/approach.mp4", start: 0, count: 48 },
   { name: "order", start: 15, count: 51, crop: "1184:740:340:142" },
   { name: "build", start: 0, count: 45 },
   { name: "wings", start: 15, count: 30 },
 ];
-for (const { name, start, count, crop = "1728:1080" } of shots) {
-  const input = path.join(folder, "wide", name + ".mp4");
+const selected = process.argv.slice(2);
+for (const { name, source = "wide/" + name + ".mp4", start, count, crop = "1728:1080" } of shots) {
+  if (selected.length && !selected.includes(name)) continue;
+  const input = path.join(folder, source);
   execFileSync(
     "ffmpeg",
     [

@@ -234,7 +234,7 @@ async function run() {
     args: ["--enable-unsafe-swiftshader", "--disable-background-timer-throttling"],
   });
   try {
-    const cuts = list(phone).filter((c) => !selected.length || selected.includes(c.name));
+    const cuts = list(phone, selected).filter((c) => !selected.length || selected.includes(c.name));
     assert.ok(cuts.length);
     for (const c of cuts) {
       const state = save(c),
@@ -345,7 +345,8 @@ async function run() {
       );
       if (c.swarm) {
         assert.ok(s.drill.swarm);
-        if (c.name === "shutter") assert.ok(!status.gate && !status.breach);
+        if (c.name === "shutter" || c.name === "approach")
+          assert.ok(!status.gate && !status.breach);
         if (c.name === "call") assert.ok(s.squad.mode === "focus", "Hunt order missed");
         if (c.name === "pass") assert.ok(s.kills > state.kills);
         if (c.name === "escape") assert.ok(s.squad.evadedAt >= state.time);
