@@ -1,12 +1,7 @@
 node_modules/
-encounters.mp4
-cart-comparison.mp4
-stage.html
+/media/*.mp4
+/media/stage.html
 *.html.tmp-*
-teaser.mp4
-teaser-vertical.mp4
-teaser-share.mp4
-swarm.mp4
 .vercel
 .DS_Store
 .env*

@@ -1,15 +1,15 @@
 # Age of Titans · Gameplay teaser
 
-The long videos and offline game are generated locally. Build the game first with `npm run build`, then follow the recording steps below. The [short homepage animation](../age-of-titans.gif) is included in the repository.
+The long videos and offline game are generated locally. Build the game first with `npm run build`, then follow the recording steps below. The [short homepage animation](../public/age-of-titans.gif) is included in the repository.
 
-[Watch all three edits and open the game](../teaser.html) in Chrome. The player reads its videos, posters and [game](../index.html) from the same folder. Opening the game from a file uses a separate save from the loopback server.
+[Watch all three edits and open the game](../teaser.html) in Chrome. The player reads its videos and posters from [media](../media/) and opens the offline game at `index.html`. Opening the game from a file uses a separate save from the loopback server.
 
 | File | Length | Frame | Size |
 | --- | ---: | ---: | ---: |
-| [The North Gate](../swarm.mp4) | 18.5 s | 1920 × 1080 | 27.8 MB |
-| [Widescreen](../teaser.mp4) | 41.5 s | 1920 × 1080 | 104.9 MB |
-| [Vertical](../teaser-vertical.mp4) | 30 s | 1080 × 1920 | 74.9 MB |
-| [Small vertical copy](../teaser-share.mp4) | 30 s | 720 × 1280 | 9.6 MB |
+| The North Gate (`media/swarm.mp4`) | 18.5 s | 1920 × 1080 | 27.8 MB |
+| Widescreen (`media/teaser.mp4`) | 41.5 s | 1920 × 1080 | 104.9 MB |
+| Vertical (`media/teaser-vertical.mp4`) | 30 s | 1080 × 1920 | 74.9 MB |
+| Small vertical copy (`media/teaser-share.mp4`) | 30 s | 720 × 1280 | 9.6 MB |
 
 All edits use 30 fps H.264 video with stereo AAC audio. The offline player offers English captions for sound cues. The MP4s show the titles and game footage without those optional captions.
 
@@ -23,7 +23,7 @@ In the longer edits, the gate opens for trade and a pack enters the city. The sc
 
 ## Rebuild locally
 
-Run commands from the parent `last-wall` directory. Use modern Node.js with support for loading ES modules from CommonJS (tested on Node 26), Google Chrome, FFmpeg with libx264 and AAC, ffprobe, and Python 3 with NumPy. Install the locked JavaScript dependencies with `npm ci` if needed. Only the optional contact sheets need Pillow.
+Run commands from the game root. Use modern Node.js with support for loading ES modules from CommonJS (tested on Node 26), Google Chrome, FFmpeg with libx264 and AAC, ffprobe, and Python 3 with NumPy. Install the locked JavaScript dependencies with `npm ci` if needed. Only the optional contact sheets need Pillow.
 
 ```sh
 # Check the game states and show shot names and timing.

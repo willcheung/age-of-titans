@@ -23,9 +23,9 @@ function list() {
   });
 }
 function save(shot) {
-  const { swarmPractice } = require("../drill.mjs");
-  const { tick, command, rush } = require("../sim.mjs");
-  const { toggleGate } = require("../routes.mjs");
+  const { swarmPractice } = require("../src/drill.mjs");
+  const { tick, command, rush } = require("../src/sim.mjs");
+  const { toggleGate } = require("../src/routes.mjs");
   const s = swarmPractice(0);
   s.time = 1;
   const roll = (n) => {

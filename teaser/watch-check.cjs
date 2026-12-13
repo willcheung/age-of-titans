@@ -65,7 +65,7 @@ async function test(b, phone) {
     console.log(prefix, status);
     assert.equal(status.active, ["teaser", "teaser-vertical", "swarm"][v]);
     assert.equal(status.href, v === 2 ? "index.html#swarm" : "index.html");
-    assert.equal(status.src, status.active + ".mp4");
+    assert.equal(status.src, "media/" + status.active + ".mp4");
     assert.equal(status.overflow, 0);
     assert.ok(status.status && status.valid && status.n >= 12);
     assert.deepEqual(errors, []);

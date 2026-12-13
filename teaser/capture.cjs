@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const gateCut = process.argv.includes("--swarm");
 const { list, save } = gateCut ? require("./swarm.cjs") : require("./slate.cjs");
 const eye = require("./camera.cjs");
-const { audioClock } = require("../track.cjs");
+const { audioClock } = require("../scripts/track.cjs");
 const tmp = process.env.LAST_WALL_MEDIA || "/private/tmp/tlw-cut";
 const base = path.resolve(__dirname, "..");
 process.chdir(base);
@@ -21,7 +21,7 @@ const out = path.join(tmp, (gateCut ? "swarm" : phone ? "phone" : "wide") + (pro
 const fps = 30;
 const read = (f) => fs.readFileSync(f, "utf8");
 function nursery() {
-  const main = read("main.js");
+  const main = read("src/main.js");
   const render = "renderWorld(r, scene, camera, prefs.lighting, false, lens ? sightDepth.value : 0);";
   assert.ok(main.includes(render) && main.includes("  distanceDetail();"));
   const src =
@@ -56,14 +56,14 @@ function nursery() {
     window.gameReady=Promise.all([loaded,skinReady]).then(()=>true);
   `;
   const js = require("esbuild").buildSync({
-    stdin: { resolveDir: base, contents: src },
+    stdin: { resolveDir: path.join(base, "src"), contents: src },
     bundle: true,
     loader: { ".png": "dataurl", ".jpg": "dataurl" },
     write: false,
     minify: true,
   }).outputFiles[0].text;
-  let page = read("shell.html")
-    .replace("/*CSS*/", () => read("style.css"))
+  let page = read("src/shell.html")
+    .replace("/*CSS*/", () => read("src/style.css"))
     .replace("/*JS*/", () => js);
   for (const [family, w] of [
     ["cinzel", 700],

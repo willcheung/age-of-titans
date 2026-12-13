@@ -36,7 +36,7 @@
         inset: -55px;
         background:
           linear-gradient(#03101cbf, #03101cde),
-          url(teaser.jpg) 64% center/cover;
+          url(media/teaser.jpg) 64% center/cover;
         filter: blur(50px);
         z-index: -1;
       }
@@ -278,8 +278,8 @@
           playsinline
           preload="metadata"
           aria-label="Age of Titans gameplay teaser"
-          poster="teaser.jpg"
-          src="teaser.mp4"
+          poster="media/teaser.jpg"
+          src="media/teaser.mp4"
         ></video>
         <button hidden class="start" type="button">
           <span
@@ -313,8 +313,8 @@
         ></a>
       </div>
       <p role="status" hidden>
-        Open the <a href="teaser.mp4">widescreen MP4</a>,
-        <a href="teaser-vertical.mp4">vertical MP4</a> or <a href="swarm.mp4">swarm MP4</a> in a
+        Open the <a href="media/teaser.mp4">widescreen MP4</a>,
+        <a href="media/teaser-vertical.mp4">vertical MP4</a> or <a href="media/swarm.mp4">swarm MP4</a> in a
         video player.
       </p>
     </main>
@@ -401,8 +401,8 @@
         edits.forEach((btn, j) => btn.setAttribute("aria-pressed", String(j === i)));
         video.pause();
         error.hidden = true;
-        video.poster = src + ".jpg";
-        video.src = src + ".mp4";
+        video.poster = "media/" + src + ".jpg";
+        video.src = "media/" + src + ".mp4";
         video.load();
         idle();
         if (playing) begin();

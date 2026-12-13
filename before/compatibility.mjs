@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { stockVillage } from "../village.mjs";
-import { tick } from "../sim.mjs";
+import { stockVillage } from "../src/village.mjs";
+import { tick } from "../src/sim.mjs";
 const archive = (name) => import(pathToFileURL(resolve(process.argv[2], name)));
 const old = await archive("sim.mjs");
 const { divide } = await archive("squads.mjs");

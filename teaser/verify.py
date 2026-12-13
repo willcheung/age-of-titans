@@ -3,9 +3,10 @@ from pathlib import Path
 import json, subprocess, re, sys
 import numpy as np
 
-root=Path(__file__).resolve().parent.parent
+project=Path(__file__).resolve().parent.parent
+root=project/"media"
 def output(cmd):
-    return subprocess.check_output(cmd,cwd=root)
+    return subprocess.check_output(cmd,cwd=project)
 def inspect(phone, small=False, swarm=False):
     timeline="swarm" if swarm else "slate"
     base='swarm' if swarm else 'teaser-vertical' if phone else 'teaser'

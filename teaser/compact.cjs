@@ -5,7 +5,7 @@ const { execFileSync: exec } = require("node:child_process");
 const assert = require("node:assert/strict");
 const root = path.resolve(process.env.LAST_WALL_MEDIA || "/private/tmp/tlw-cut", "share");
 fs.mkdirSync(root, { recursive: true });
-process.chdir(path.resolve(__dirname, ".."));
+process.chdir(path.resolve(__dirname, "..", "media"));
 const dest = "teaser-share.mp4";
 const options = [
   "-v",

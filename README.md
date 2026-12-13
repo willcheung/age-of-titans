@@ -4,7 +4,7 @@
 
 Build a town, send scouts beyond the walls and survive eight Titan sieges. Or hold three outlying beacons long enough to call reinforcements.
 
-[![The Colossal Titan above the north gate at sunset](cover.webp)](https://age-of-titans.vibecodingdad.com/)
+[![The Colossal Titan above the north gate at sunset](public/cover.webp)](https://age-of-titans.vibecodingdad.com/)
 
 Choose a map to start. Click **Wood**, **Food** or **Gold** to assign an idle villager. Press **B** and place a building on the terrain. Press **1** to select scouts and right-click to give an order. Each map saves separately in this browser on this device. Local and hosted saves are independent.
 
@@ -19,23 +19,29 @@ npm start
 
 Open [the local game](http://127.0.0.1:4173/). The start command builds an offline `index.html` that also runs directly from disk. Return to the same address and browser profile to continue a campaign.
 
+## Where to find things
+
+- [Game code](src/) starts in [main.js](src/main.js). The original textures and map artwork live in [assets](assets/).
+- [Build and local server scripts](scripts/) run through the npm commands below. See [tests](tests/) and the [playtest notes](docs/QA.md) for checks and [screenshots](docs/screenshots/).
+- [Public media](public/) contains the shareable GIF and cover. [promo](promo/) holds the editable homepage cut. [teaser](teaser/) contains the recorder for the longer movies in [media](media/).
+
 ## Web release and media
 
 - `npm run build:web` writes the deployable game to `dist/`. It preserves texture dimensions and serves hashed WebP files. Vercel builds this directory from source.
-- `npm run test:web` checks a fresh web build in Chrome. Set `GAME_URL` and run `node web-check.cjs` to test an existing deployment.
+- `npm run test:web` checks a fresh web build in Chrome. Set `GAME_URL` and run `node tests/web-check.cjs` to test an existing deployment.
 - [Edit the homepage animation](promo/README.md) or [record the longer teasers](teaser/README.md). The short cut is included. The long movies are local render outputs. Once rendered, open `teaser.html` to watch them.
 
 ## Hold the north gate
 
 Open **Swarm** on the map screen or [go straight to the lineup](https://age-of-titans.vibecodingdad.com/#swarm). Select a Titan in the group or use **← / →**. Switch between **Full body**, **Face**, **Run** and **Group**. Drag to rotate, use the wheel or pinch to zoom and press **Space** to pause. **Bosses** takes you to the eight special Titans.
 
-![Nine Pure Titans running toward the camera](swarm-lineup.jpg)
+![Nine Pure Titans running toward the camera](docs/screenshots/swarm-lineup.jpg)
 
 **Fight swarm** starts a 100-second practice battle with nine scouts. The north gate starts open. Use **Seal north gate** and click a red skull to commit the squad. **C** follows the scouts. Dodge with **E**, then use **ODM rush** as they swing back. There are seven seconds to regroup after the first wave. The second wave has a different leader.
 
 Earn one star for clearing both waves of nine, another for keeping every Titan outside and another for finishing within 70 seconds. The drill records your best score separately from the campaign. The [North Gate recording guide](teaser/README.md) covers the opening move.
 
-![The first wave meeting the scouts outside the sealed north gate](swarm-gate.jpg)
+![The first wave meeting the scouts outside the sealed north gate](docs/screenshots/swarm-gate.jpg)
 
 | Pure Titan | Height | Movement |
 |---|---:|---|
@@ -68,11 +74,11 @@ The live game is now called **Age of Titans**. It still uses the original save k
 - [Watch the harness cut](http://127.0.0.1:4176/#titan=5&mode=fight&watch=1). Both sides recover 30 food. In Before, the rack vanishes. In After, the boards fold out and the six casks separate, bounce and roll.
 - [Watch a timed dodge](http://127.0.0.1:4176/#titan=5&mode=fight&watch=dodge). The viewer issues E on the first gold cue. Each side reports the change in displayed Titan HP over the next 4.1 seconds. The totals include all damage sources, including any towers. They depend on the encounter.
 
-![The two Cart models in the local viewer](compareCart.jpg)
+![The two Cart models in the local viewer](docs/screenshots/compareCart.jpg)
 
-[Compare the released cargo](compareCargo.jpg) · [Compare a late dodge](compareDodge.jpg)
+[Compare the released cargo](docs/screenshots/compareCargo.jpg) · [Compare a late dodge](docs/screenshots/compareDodge.jpg)
 
-![The three campaign maps](battlefields.jpg)
+![The three campaign maps](docs/screenshots/battlefields.jpg)
 
 ## See the Titans immediately
 
@@ -82,17 +88,17 @@ To try a siege, select **War Hammer → Crystal bridge → Practice siege**. Wat
 
 Boss practice lasts up to 100 seconds. Defeat the Titan for one star, counter successfully for a second, and dodge a hit while keeping all scouts alive for a third. Each Titan has a personal best on this device. Practice leaves campaign saves intact.
 
-![The eight animated forms in display mode](lineup.jpg)
+![The eight animated forms in display mode](docs/screenshots/lineup.jpg)
 
-[True sizes](actualSize.jpg) · [Attack](fighter.jpg) · [Female](female.jpg) · [Jaw](jawMask.jpg) · [Cart](cart.jpg) · [Beast](beast.jpg) · [War Hammer](hammer.jpg)
+[True sizes](docs/screenshots/actualSize.jpg) · [Attack](docs/screenshots/fighter.jpg) · [Female](docs/screenshots/female.jpg) · [Jaw](docs/screenshots/jawMask.jpg) · [Cart](docs/screenshots/cart.jpg) · [Beast](docs/screenshots/beast.jpg) · [War Hammer](docs/screenshots/hammer.jpg)
 
 Press **J** during an engagement to follow the target up close. **Alt + drag** orbits, the wheel changes distance and **J** returns to the previous camera. **K** toggles quarter speed. **H** hides the controls and leaves the combat shortcuts active.
 
-| [Colossal](lens0.jpg) | [Attack](lens1.jpg) | [Female](lens2.jpg) | [Armored](lens3.jpg) |
+| [Colossal](docs/screenshots/lens0.jpg) | [Attack](docs/screenshots/lens1.jpg) | [Female](docs/screenshots/lens2.jpg) | [Armored](docs/screenshots/lens3.jpg) |
 |---|---|---|---|
-| ![Steam](lens0.jpg) | ![Guard](lens1.jpg) | ![Climb](lens2.jpg) | ![Charge](lens3.jpg) |
-| [Jaw](lens4.jpg) | [Cart](lens5.jpg) | [Beast](lens6.jpg) | [War Hammer](lens7.jpg) |
-| ![Vault](lens4.jpg) | ![Supply run](lens5.jpg) | ![Throw](lens6.jpg) | ![Hardening](lens7.jpg) |
+| ![Steam](docs/screenshots/lens0.jpg) | ![Guard](docs/screenshots/lens1.jpg) | ![Climb](docs/screenshots/lens2.jpg) | ![Charge](docs/screenshots/lens3.jpg) |
+| [Jaw](docs/screenshots/lens4.jpg) | [Cart](docs/screenshots/lens5.jpg) | [Beast](docs/screenshots/lens6.jpg) | [War Hammer](docs/screenshots/lens7.jpg) |
+| ![Vault](docs/screenshots/lens4.jpg) | ![Supply run](docs/screenshots/lens5.jpg) | ![Throw](docs/screenshots/lens6.jpg) | ![Hardening](docs/screenshots/lens7.jpg) |
 
 ## Your first settlement
 
@@ -104,19 +110,19 @@ Press **J** during an engagement to follow the target up close. **Alt + drag** o
 6. Assign a villager to an academy and open **R**. One working outpost unlocks the Industrial advance and two unlock Metropolis. Existing homes turn into apartments and then high-rises. Improve ODM performance, reduce wall damage with Masonry, or learn Logistics, Handcarts and Irrigation.
 7. Drag a line with **Build → Wall** or click two endpoints. The preview totals 10 wood and two seconds per segment before upgrades and travel. Leave a route for your workers. Titans can walk around open ends. A tower's solid ring shows its 20 m reach against Pure Titans. The dashed ring shows 40 m against special Titans. Outposts boost nearby production within 21 m.
 
-![Three food gatherers selected in the villager bar](villagers.jpg)
+![Three food gatherers selected in the villager bar](docs/screenshots/villagers.jpg)
 
 ## Work crews, trade and defense
 
 Each villager counts once. **Wood ×3** includes all three woodcutters, even if they work at different groves or are carrying logs home. Click a chore to select the whole crew. Shift-click another to combine them. Click the same crew again to clear the selection. The resource buttons at the top give orders to your selection, or send one idle villager if nobody is selected.
 
-![Idle ×1, Wood ×2, Food ×3 and Gold ×1, with the food crew selected](crew-row.png)
+![Idle ×1, Wood ×2, Food ×3 and Gold ×1, with the food crew selected](docs/screenshots/crew-row.png)
 
 Click a villager or their number on the map to select one person. **Food 1/3** means one of three food gatherers is selected. Shift-click **Food** to add the other two. Click a busy construction, repair or fire crew to find its worksite.
 
 A day lasts ten simulation seconds. Working buildings give base daily production, and villagers add each load on arrival. The keep and outposts take any cargo. Mills accept timber and markets accept gold. A fresh gold vein holds 480 gold inside the wall and 1,200 outside. The outcrop shrinks in five stages. Once the ore runs out, you can build on that lot. Groves and farms renew. Handcarts increase food, wood and gold loads by six. Irrigation adds six food per working farm per day.
 
-[Gold vein](fullMine.jpg) · [Partially mined vein](lowMine.jpg) · [Berry patch](berryPatch.jpg) · [Farm](farm.jpg) · [Irrigated farm](channels.jpg)
+[Gold vein](docs/screenshots/fullMine.jpg) · [Partially mined vein](docs/screenshots/lowMine.jpg) · [Berry patch](docs/screenshots/berryPatch.jpg) · [Farm](docs/screenshots/farm.jpg) · [Irrigated farm](docs/screenshots/channels.jpg)
 
 Press **Y** at a working market to exchange 40 units of gold, timber or food for another resource. Receive 23 units in Frontier, 27 in Industrial or 31 in Metropolis. Opening a gate adds five to the exchange and increases daily gold by eight plus eight per outpost before map bonuses. Extra open gates give no additional benefit.
 
@@ -126,13 +132,13 @@ Click **Repair** beside the wall meter to spend **25 wood** and dispatch a build
 
 At 25% or less the meter turns red and loose stones fall from the broken parapet. Look for missing roof sections, cracks and piles of rubble. The gate stays sealed unless you open it. To rebuild a separate ruined building, clear the lot and spend 15 wood on **Rebuild**.
 
-[Wall at 6%](wall-critical.jpg) · [Three villagers on the repair](repairs.jpg) · [Wall fully restored](wall-restored.jpg)
+[Wall at 6%](docs/screenshots/wall-critical.jpg) · [Three villagers on the repair](docs/screenshots/repairs.jpg) · [Wall fully restored](docs/screenshots/wall-restored.jpg)
 
 Pure Titans hunt exposed people, including scouts and the rider. Only special Titans damage the main wall. The small center door opens for workers and the rider. It keeps Titans out while the larger trade gate is sealed. ODM scouts fly over the parapet. Open a gate and the pack can reach the streets. Use **F → Seal all** to prevent further entry. Send scouts to deal with any Titans already inside.
 
-![A mounted scout leaving through the small door](wicket.jpg)
+![A mounted scout leaving through the small door](docs/screenshots/wicket.jpg)
 
-![The two squads on independent orders](twoSquads.jpg)
+![The two squads on independent orders](docs/screenshots/twoSquads.jpg)
 
 ### Storms and fires
 
@@ -140,9 +146,9 @@ Turn on **Settings → Storms & fires** if you want civilian emergencies in this
 
 Click **Locate fire** to find the building, then **Send crew** on its flame marker. A villager brings a bucket and needs eight seconds on site. Select up to four villagers first to put it out faster. You have 40 seconds including travel. Saving a building costs no resources. Miss the deadline and it costs 15 wood to rebuild.
 
-![Lightning over a farm in Frost Pass](storm.jpg)
+![Lightning over a farm in Frost Pass](docs/screenshots/storm.jpg)
 
-[Villagers responding to a fire](rescue.jpg)
+[Villagers responding to a fire](docs/screenshots/rescue.jpg)
 
 ## Combat and campaigns
 
@@ -232,12 +238,12 @@ The first four form a cycle. A nearby working tower can draw a root crown in pla
 
 **Blocking a bridge** costs 10 wood if the landing is clear. Click **Build wall** on the northeast or northwest bridge marker to dispatch a villager. Station a builder near the corner first to beat the warning. A wall finished later stops new crossings. Titans already on the arch can still jump down into the street, so post scouts nearby.
 
-![The bridge bypasses the sealed north wall](bridge.jpg)
+![The bridge bypasses the sealed north wall](docs/screenshots/bridge.jpg)
 
-[See the northwest warning and wall order](bridgeOrder.jpg) · [See an active crossing](western.jpg) · [Inspect the Beast’s throwing pose](beast.jpg) · [The Female Titan’s grip](climbHand.jpg) · [The Jaw in flight](jaw.jpg) · [Claws ready to land](dive.jpg)
+[See the northwest warning and wall order](docs/screenshots/bridgeOrder.jpg) · [See an active crossing](docs/screenshots/western.jpg) · [Inspect the Beast’s throwing pose](docs/screenshots/beast.jpg) · [The Female Titan’s grip](docs/screenshots/climbHand.jpg) · [The Jaw in flight](docs/screenshots/jaw.jpg) · [Claws ready to land](docs/screenshots/dive.jpg)
 
 ## Development and scope
 
-Run `npm ci` in this directory to install the locked dependencies. Run `npm run build` after changing the source. It embeds Three.js, assets, styles, fonts and scripts in the single HTML file. `npm start` serves that file on the loopback interface. Use `npm run test:swarm` to check the new drill, nine animated models and player controls. Use `npm test` for the simulation suites and `npm run test:browser` for the browser checks. See [QA and reproduction notes](QA.md) for the test environment, fixtures and results. License notices are in [LICENSES.txt](LICENSES.txt) and the HTML.
+Run `npm ci` in this directory to install the locked dependencies. Run `npm run build` after changing the source. It embeds Three.js, assets, styles, fonts and scripts in the single HTML file. `npm start` serves that file on the loopback interface. Use `npm run test:swarm` to check the new drill, nine animated models and player controls. Use `npm test` for the simulation suites and `npm run test:browser` for the browser checks. See [QA and reproduction notes](docs/QA.md) for the test environment, fixtures and results. License notices are in [LICENSES.txt](LICENSES.txt) and the HTML.
 
 This is an unofficial single-player fan game. The 48 residents are simulated civilians. You control villagers individually, ODM soldiers in up to two squads, and one rider. The models are articulated, textured Three.js interpretations of the supplied references. Fast contact poses can still intersect nearby objects. Campaign progress stays in browser storage.

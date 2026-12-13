@@ -5,7 +5,7 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const { save } = require("../teaser/slate.cjs");
-const { tick } = require("../sim.mjs");
+const { tick } = require("../src/sim.mjs");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const sharp = require("sharp");
@@ -93,7 +93,7 @@ function locationFor(frame) {
 }
 function sceneDocument() {
   const hook = "  distanceDetail();";
-  const main = read("main.js");
+  const main = read("src/main.js");
   assert.ok(main.includes(hook));
   const src =
     main
@@ -117,14 +117,14 @@ function sceneDocument() {
       "};",
     ].join("\n");
   const js = require("esbuild").buildSync({
-    stdin: { resolveDir: process.cwd(), contents: src },
+    stdin: { resolveDir: path.resolve("src"), contents: src },
     bundle: true,
     write: false,
     minify: true,
     loader: { ".png": "dataurl", ".jpg": "dataurl" },
   }).outputFiles[0].text;
-  return read("shell.html")
-    .replace("/*CSS*/", () => read("style.css"))
+  return read("src/shell.html")
+    .replace("/*CSS*/", () => read("src/style.css"))
     .replace("/*JS*/", () => js);
 }
 async function run() {

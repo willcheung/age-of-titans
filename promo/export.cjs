@@ -26,8 +26,8 @@ encode(
 );
 encode(
   "-filter_complex",
-  "fps=25/2,scale=496:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:reserve_transparent=1[pal];[b][pal]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
+  "fps=25/2,scale=480:300:flags=lanczos,split[a][b];[a]palettegen=max_colors=144:reserve_transparent=1[pal];[b][pal]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
   "-loop",
   "0",
-  path.join(__dirname, "..", "age-of-titans.gif"),
+  path.join(__dirname, "..", "public", "age-of-titans.gif"),
 );

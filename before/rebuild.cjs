@@ -24,14 +24,17 @@ const change = (file, edits) => {
 };
 try {
   execFileSync("tar", ["-xzf", join(__dirname, "source.tar.gz"), "-C", dir]);
-  for (const file of fs.readdirSync(base)) {
+  const assets = join(base, "assets");
+  for (const file of fs.readdirSync(assets)) {
     if (
       /\.png$/.test(file) ||
       /^map\d\.jpg$/.test(file) ||
-      ["textures", "node_modules", "LICENSES.txt"].includes(file)
+      file === "textures"
     )
-      fs.symlinkSync(join(base, file), join(dir, file));
+      fs.symlinkSync(join(assets, file), join(dir, file));
   }
+  for (const file of ["node_modules", "LICENSES.txt"])
+    fs.symlinkSync(join(base, file), join(dir, file));
   run("build.cjs");
   const original = fs.readFileSync(join(dir, "index.html"));
   if (digest(original) !== hash)

@@ -85,13 +85,13 @@ function list(phoneCut = false) {
 }
 
 function save(shot) {
-  const { fresh, startWave, command, tick, act, evade } = require("../sim.mjs");
-  const { mount, ride } = require("../expedition.mjs");
-  const { boss } = require("../frontier.mjs");
-  const { toggleGate } = require("../routes.mjs");
-  const { strains } = require("../swarm.mjs");
-  const { planConstruct } = require("../hardening.mjs");
-  const { direct } = require("../village.mjs");
+  const { fresh, startWave, command, tick, act, evade } = require("../src/sim.mjs");
+  const { mount, ride } = require("../src/expedition.mjs");
+  const { boss } = require("../src/frontier.mjs");
+  const { toggleGate } = require("../src/routes.mjs");
+  const { strains } = require("../src/swarm.mjs");
+  const { planConstruct } = require("../src/hardening.mjs");
+  const { direct } = require("../src/village.mjs");
   const assert = require("node:assert/strict");
   const { name, form, until, turn = 0, spell, solo, key } = shot;
   const s = fresh();

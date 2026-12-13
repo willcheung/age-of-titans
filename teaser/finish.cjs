@@ -107,7 +107,7 @@ const shotlist = clips.map((c) => {
 fs.writeFileSync(root + "/takes.txt", shotlist.join("\n") + "\n");
 const ff = async () => {
   grade();
-  const video = target + ".mp4";
+  const video = path.join("media", target + ".mp4");
   const t = path.join(root, "master.mp4");
   const inputs = [
     "-f",
@@ -259,7 +259,7 @@ const ff = async () => {
       "scale=in_color_matrix=bt709:out_color_matrix=bt601:in_range=tv:out_range=full",
       "-q:v",
       "1",
-      target + ".jpg",
+      path.join("media", target + ".jpg"),
     ]);
     try {
       fs.renameSync(t, video);
